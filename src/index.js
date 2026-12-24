@@ -7,8 +7,8 @@ import App from './App';
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <Auth0Provider
-    domain="mypassdelivery.us.auth0.com" // Thay bằng domain của bạn
-    clientId="HgptXBf3XTtT0DfkM8AaVCFdAN2Grmsm" // Thay bằng client ID của bạn
+    domain="dev-rqfa06kw1sjtwgg2.us.auth0.com" // Thay bằng domain của bạn
+    clientId="isQokC5GvlYwQ5Jh0m0vbjRAxgctPDa8" // Thay bằng client ID của bạn
     redirectUri={window.location.origin}
     audience="your-api-audience" // Thay bằng audience nếu bạn sử dụng API
   >

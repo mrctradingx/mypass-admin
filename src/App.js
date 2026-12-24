@@ -251,7 +251,7 @@ function App() {
     }
   };
 
-  const isPublicRoute = location.pathname.match(/^\/[\p{L}\p{N}\-]+(\/seat[0-9]+)?$/u);
+  const isPublicRoute = location.pathname.match(/^\/[\p{L}\p{N}-]+(\/seat[0-9]+)?$/u);
 
   if (isLoading) {
     return <div>Loading...</div>;

@@ -16,7 +16,7 @@ function TicketDisplay({ events }) {
   const navigate = useNavigate();
 
   useEffect(() => {
-    console.log('Firebase db instance in TicketDisplay:', db); // Thêm log để kiểm tra db
+    console.log('Firebase db instance in TicketDisplay:', db);
 
     const queryParams = new URLSearchParams(location.search);
     const messageId = queryParams.get('messageId');
@@ -39,7 +39,7 @@ function TicketDisplay({ events }) {
   }, [location]);
 
   const event = useMemo(() => events.find((e) => e.eventId === eventId), [events, eventId]);
-  const tickets = event ? event.tickets : [];
+  const tickets = useMemo(() => event ? event.tickets : [], [event]);
 
   useEffect(() => {
     if (seatId && tickets.length > 0) {
@@ -90,6 +90,7 @@ function TicketDisplay({ events }) {
     generateBarcode();
     const interval = setInterval(generateBarcode, 15000);
     return () => clearInterval(interval);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentTicketIndex, tickets]);
 
   if (!event || tickets.length === 0) return <p>Event or tickets not found</p>;
